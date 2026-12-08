@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Theme 1 (Default): Gece Denizi / GitHub Dark Ocean */
+:root,
+:root[data-theme="abyss"] {
+  color-scheme: dark;
+  --bg-canvas: #0d1117;
+  --bg-header: rgba(13, 17, 23, 0.9);
+  --bg-surface: #161b22;
+  --bg-surface-soft: rgba(22, 27, 34, 0.6);
+  --bg-surface-hover: rgba(22, 27, 34, 0.85);
+  --bg-inset: #0a0f16;
+  --bg-button: #21262d;
+  --bg-button-hover: #30363d;
+  --border-color: #30363d;
+  --text-heading: #ffffff;
+  --text-body: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-faint: #484f58;
+  --link-color: #58a6ff;
+  --accent-color: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-ink: #08192b;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --ocean-top: #08192b;
+  --ocean-mid: #0c233b;
+  --ocean-bottom: #0a1d32;
+  --wave-stroke: #14b8a6;
+  --wave-dash: #2dd4bf;
+  --wave-fill: #0a253a;
+  --bubble-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(23, 60, 92, 0.26), rgba(8, 28, 48, 0.36));
+  --bubble-border: rgba(255, 255, 255, 0.25);
+  --bubble-text-heading: #ffffff;
+  --bubble-text-body: #e6edf3;
+  --bubble-text-muted: #a5b8cc;
+  --tide-0: #161b22;
+  --tide-1: rgba(14, 68, 41, 0.65);
+  --tide-2: rgba(15, 118, 110, 0.72);
+  --tide-3: rgba(45, 212, 191, 0.88);
+}
+
+/* Theme 2: Aydınlık Liman / Daylight Harbor (GitHub Light) */
+:root[data-theme="daylight"] {
+  color-scheme: light;
+  --bg-canvas: #f6f8fa;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #ffffff;
+  --bg-surface-hover: #f0f4f8;
+  --bg-inset: #f0f3f6;
+  --bg-button: #eaeef2;
+  --bg-button-hover: #d8dee4;
+  --border-color: #d0d7de;
+  --text-heading: #1f2328;
+  --text-body: #24292f;
+  --text-muted: #59636e;
+  --text-faint: #8c959f;
+  --link-color: #0969da;
+  --accent-color: #0f766e;
+  --accent-hover: #115e59;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(15, 118, 110, 0.12);
+  --ocean-top: #0b2b44;
+  --ocean-mid: #103b5c;
+  --ocean-bottom: #0d324f;
+  --wave-stroke: #2dd4bf;
+  --wave-dash: #5eead4;
+  --wave-fill: #09253b;
+  --bubble-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(224, 244, 250, 0.72), rgba(204, 235, 245, 0.68));
+  --bubble-border: rgba(15, 118, 110, 0.28);
+  --bubble-text-heading: #0f172a;
+  --bubble-text-body: #1e293b;
+  --bubble-text-muted: #475569;
+  --tide-0: #eaeef2;
+  --tide-1: #99f6e4;
+  --tide-2: #2dd4bf;
+  --tide-3: #0f766e;
+}
+
+/* Theme 3: Gün Batımı / Sunset Coral Horizon */
+:root[data-theme="sunset"] {
+  color-scheme: dark;
+  --bg-canvas: #12101a;
+  --bg-header: rgba(18, 16, 26, 0.9);
+  --bg-surface: #1b1726;
+  --bg-surface-soft: rgba(27, 23, 38, 0.72);
+  --bg-surface-hover: rgba(38, 32, 54, 0.85);
+  --bg-inset: #0e0c14;
+  --bg-button: #262036;
+  --bg-button-hover: #342c49;
+  --border-color: #362e4b;
+  --text-heading: #fff8f3;
+  --text-body: #e5dce8;
+  --text-muted: #a699b5;
+  --text-faint: #675c78;
+  --link-color: #fb923c;
+  --accent-color: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-ink: #1a1006;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --ocean-top: #1d1536;
+  --ocean-mid: #2c1e4a;
+  --ocean-bottom: #181a36;
+  --wave-stroke: #fb923c;
+  --wave-dash: #fbbf24;
+  --wave-fill: #1a1533;
+  --bubble-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(76, 44, 96, 0.28), rgba(24, 22, 48, 0.38));
+  --bubble-border: rgba(251, 146, 60, 0.32);
+  --bubble-text-heading: #fff8f3;
+  --bubble-text-body: #f1e8f5;
+  --bubble-text-muted: #c4b5d4;
+  --tide-0: #1b1726;
+  --tide-1: rgba(180, 83, 9, 0.45);
+  --tide-2: rgba(245, 158, 11, 0.68);
+  --tide-3: rgba(251, 146, 60, 0.92);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Pure CSS 'suda yüzme' (float) animations for the origami paper ship */
+@keyframes ship-float {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0) rotate(-2.4deg);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0) rotate(2.2deg);
+  }
+}
+
+@keyframes ship-float-docked {
+  0%, 100% {
+    transform: translate3d(0, -3px, 0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0) rotate(1.6deg);
+  }
+}
+
+.animate-ship-float {
+  animation: ship-float 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ship-float-docked {
+  animation: ship-float-docked 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pure CSS Origami 3D Fold Transitions */
+.origami-scene {
+  perspective: 900px;
+}
+
+.origami-layer {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.origami-sail-transition {
+  transition: left 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: left;
+}
+
+/* Slow downward drift animation for the transparent Profile Bubble */
+@keyframes bubble-descend {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -150px, 0) scale(0.92);
+  }
+  30% {
+    opacity: 0.92;
+    transform: translate3d(-10px, -85px, 0) scale(0.97);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(8px, -24px, 0) scale(1.015);
+  }
+  85% {
+    transform: translate3d(-3px, 6px, 0) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bubble-idle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-bubble-descend {
+  animation:
+    bubble-descend 3s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    bubble-idle-float 5.5s ease-in-out 3s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes bubble-rise-tiny {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.75);
+  }
+  30% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(4px, -22px, 0) scale(1.1);
+  }
+}
+
+.animate-bubble-rise {
+  animation: bubble-rise-tiny 4.2s ease-in-out infinite;
+}
+
+/* Subtle ocean wave drift animations using compositor transform only */
+@keyframes wave-drift-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, 2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wave-drift-reverse {
+  0% {
+    transform: translate3d(-18px, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, -2px, 0);
+  }
+  100% {
+    transform: translate3d(-18px, 0, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: wave-drift-slow 7s ease-in-out infinite;
+}
+
+.animate-wave-reverse {
+  animation: wave-drift-reverse 5.5s ease-in-out infinite;
+}
+
+@keyframes kraken-bob {
+  0%, 100% {
+    transform: translate3d(0, 2px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes tentacle-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.animate-kraken-bob {
+  animation: kraken-bob 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-tentacle-sway {
+  animation: tentacle-sway 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ship-float,
+  .animate-ship-float-docked,
+  .animate-bubble-descend,
+  .animate-bubble-rise,
+  .animate-wave-slow,
+  .animate-wave-reverse,
+  .animate-kraken-bob,
+  .animate-tentacle-sway {
+    animation: none !important;
+  }
+  .origami-layer,
+  .origami-sail-transition {
+    transition-duration: 0.05s !important;
+  }
+}
