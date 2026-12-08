@@ -83,9 +83,9 @@ export function TechCompassSection({ lang }: TechCompassSectionProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-color)]">
         <div className="flex items-center gap-2">
           <Compass className="h-4 w-4 text-[var(--accent-color)]" aria-hidden="true" />
-          <h3 className="text-base font-semibold text-[var(--text-heading)]">
+          <h2 className="text-base font-semibold text-[var(--text-heading)]">
             {lang === 'tr' ? 'Kaptan Pusulası · Odak Alanlarım' : 'Captain’s Compass · Core Stack'}
-          </h3>
+          </h2>
         </div>
         <span className="font-mono text-xs text-[var(--text-muted)]">
           {lang === 'tr'
@@ -191,9 +191,9 @@ export function TechCompassSection({ lang }: TechCompassSectionProps) {
           </div>
 
           <div>
-            <h4 className="text-base font-semibold text-[var(--text-heading)]">
+            <h3 className="text-base font-semibold text-[var(--text-heading)]">
               {active.title[lang]}
-            </h4>
+            </h3>
             <p className="mt-1 font-mono text-xs text-[var(--accent-color)]">
               {active.tools}
             </p>

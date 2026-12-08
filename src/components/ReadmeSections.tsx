@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowUpRight, ExternalLink, Gamepad2, Laptop, Rocket, Terminal } from 'lucide-react';
 import { COPY, PROFILE, PROJECTS, type Lang, type ProjectItem } from '../data/portfolio';
 import { TechCompassSection } from './TechCompassSection';
@@ -7,7 +8,31 @@ interface ReadmeSectionsProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
-export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
+function ProjectCards({ projects, lang, onSelectProject }: ReadmeSectionsProps & { projects: ProjectItem[] }) {
+  const labels = COPY[lang].readme;
+  return (
+    <div className="mt-4 grid gap-3 md:hidden">
+      {projects.map((project) => (
+        <article key={project.id} className="min-w-0 rounded-lg border border-[var(--border-color)] bg-[var(--bg-canvas)] p-4">
+          <h3 className="break-words text-sm font-semibold text-[var(--link-color)]">
+            <button type="button" onClick={() => onSelectProject(project)} className="inline-flex items-center gap-1 text-left hover:underline">
+              {project.name}<ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          </h3>
+          <p className="mt-2 break-words text-sm leading-relaxed text-[var(--text-body)]">{project.description[lang]}</p>
+          <p className="mt-3 text-xs"><span className="font-semibold text-[var(--text-heading)]">{labels.tableHeaders.role}: </span><span className="text-[var(--text-muted)]">{project.role[lang]}</span></p>
+          <p className="mt-2 break-words font-mono text-xs leading-relaxed text-[var(--text-muted)]"><span className="font-sans font-semibold text-[var(--text-heading)]">{labels.tableHeaders.tech}: </span>{project.stack.join(' · ')}</p>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[var(--link-color)] hover:underline">GitHub <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[var(--accent-color)] hover:underline">{labels.liveBadge} <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export const ReadmeSections = memo(function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
   const t = COPY[lang].readme;
   const gameProjects = PROJECTS.filter((p) => p.category === 'game');
   const softwareProjects = PROJECTS.filter((p) => p.category === 'software');
@@ -28,16 +53,16 @@ export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
 
       {/* Areas of Interest */}
       <section id="interests" className="scroll-mt-24">
-        <h3 className="text-xl font-semibold tracking-tight text-[var(--text-heading)] pb-2.5 border-b border-[var(--border-color)]">
+        <h2 className="text-xl font-semibold tracking-tight text-[var(--text-heading)] pb-2.5 border-b border-[var(--border-color)]">
           {t.interestsTitle}
-        </h3>
+        </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {t.interests.map((item) => (
             <div
               key={item.area}
               className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-surface-soft)] p-4 transition-colors hover:border-[var(--accent-color)]/50"
             >
-              <h4 className="text-sm font-semibold text-[var(--text-heading)]">{item.area}</h4>
+              <h3 className="text-sm font-semibold text-[var(--text-heading)]">{item.area}</h3>
               <p className="mt-1 font-mono text-xs text-[var(--accent-color)]">{item.tools}</p>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">{item.note}</p>
             </div>
@@ -51,12 +76,12 @@ export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
         <div>
           <div className="flex items-center gap-2 pb-2.5 border-b border-[var(--border-color)]">
             <Gamepad2 className="h-4 w-4 text-[var(--accent-color)]" aria-hidden="true" />
-            <h3 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
+            <h2 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
               {t.gameDevTitle}
-            </h3>
+            </h2>
           </div>
 
-          <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-color)]">
+          <div className="mt-4 hidden overflow-x-auto rounded-lg border border-[var(--border-color)] md:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border-color)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text-heading)]">
@@ -96,18 +121,19 @@ export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
               </tbody>
             </table>
           </div>
+          <ProjectCards projects={gameProjects} lang={lang} onSelectProject={onSelectProject} />
         </div>
 
         {/* Selected Projects Table */}
         <div>
           <div className="flex items-center gap-2 pb-2.5 border-b border-[var(--border-color)]">
             <Rocket className="h-4 w-4 text-[var(--link-color)]" aria-hidden="true" />
-            <h3 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
+            <h2 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
               {t.selectedProjectsTitle}
-            </h3>
+            </h2>
           </div>
 
-          <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-color)]">
+          <div className="mt-4 hidden overflow-x-auto rounded-lg border border-[var(--border-color)] md:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border-color)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text-heading)]">
@@ -159,18 +185,19 @@ export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
               </tbody>
             </table>
           </div>
+          <ProjectCards projects={softwareProjects} lang={lang} onSelectProject={onSelectProject} />
         </div>
 
         {/* Linux & Customization Table */}
         <div>
           <div className="flex items-center gap-2 pb-2.5 border-b border-[var(--border-color)]">
             <Terminal className="h-4 w-4 text-[var(--accent-color)]" aria-hidden="true" />
-            <h3 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
+            <h2 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
               {t.linuxCustomizationTitle}
-            </h3>
+            </h2>
           </div>
 
-          <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-color)]">
+          <div className="mt-4 hidden overflow-x-auto rounded-lg border border-[var(--border-color)] md:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border-color)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text-heading)]">
@@ -206,6 +233,7 @@ export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
               </tbody>
             </table>
           </div>
+          <ProjectCards projects={linuxProjects} lang={lang} onSelectProject={onSelectProject} />
         </div>
       </section>
 
@@ -213,9 +241,9 @@ export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
       <section className="space-y-3">
         <div className="flex items-center gap-2 pb-2.5 border-b border-[var(--border-color)]">
           <Laptop className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
-          <h3 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
+          <h2 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
             {t.connectTitle}
-          </h3>
+          </h2>
         </div>
         <div className="flex flex-wrap items-center gap-5 text-sm">
           <a
@@ -251,4 +279,4 @@ export function ReadmeSections({ lang, onSelectProject }: ReadmeSectionsProps) {
       <TechCompassSection lang={lang} />
     </div>
   );
-}
+});

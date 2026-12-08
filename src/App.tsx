@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BookOpen, ExternalLink, Moon, Sun, Sunset } from 'lucide-react';
 import {
   COPY,
@@ -14,8 +14,14 @@ import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { OceanBanner } from './components/OceanBanner';
 import { type FoldStage } from './components/PaperShip';
 import { ProfileBubble } from './components/ProfileBubble';
-import { ContactModal, ProjectModal } from './components/ProjectModal';
 import { ReadmeSections } from './components/ReadmeSections';
+
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((module) => ({ default: module.ProjectModal }))
+);
+const ContactModal = lazy(() =>
+  import('./components/ProjectModal').then((module) => ({ default: module.ContactModal }))
+);
 
 const THEME_STORAGE_KEY = 'umutships_theme';
 
@@ -54,6 +60,10 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
     return () => {
       stopOceanAmbience();
     };
@@ -74,7 +84,7 @@ export default function App() {
 
   const navCopy = COPY[lang].nav;
 
-  const handleAdvanceSail = (targetPercent?: number) => {
+  const handleAdvanceSail = useCallback((targetPercent?: number) => {
     setFoldStage(5);
     setShipMode('sail');
     setSailProgress((prev) => {
@@ -84,28 +94,47 @@ export default function App() {
       }
       return Math.min(100, prev + 22);
     });
-  };
+  }, []);
 
-  const handleResetVoyage = () => {
+  const handleResetVoyage = useCallback(() => {
     setSailProgress(0);
     setFoldStage(5);
-  };
+  }, []);
 
-  const handleAnchorToEnd = () => {
+  const handleAnchorToEnd = useCallback(() => {
     setFoldStage(5);
     setShipMode('sail');
     setSailProgress(100);
-  };
+  }, []);
 
-  const handleSailToPageEnd = () => {
-    setFoldStage(5);
-    setShipMode('sail');
-    setSailProgress(100);
+  const handleSailToPageEnd = useCallback(() => {
+    handleAnchorToEnd();
     const harborEl = document.getElementById('harbor-end');
     if (harborEl) {
       harborEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
-  };
+  }, [handleAnchorToEnd]);
+
+  const handleReplayBubble = useCallback(() => setBubbleKey((key) => key + 1), []);
+  const handleOpenContact = useCallback(() => setContactOpen(true), []);
+  const handleSelectProject = useCallback((project: ProjectItem) => setSelectedProject(project), []);
+  const handleFoldCommand = useCallback(() => {
+    setShipMode('fold');
+    playPaperRustle(isMuted);
+    setFoldStage((prev) => (((prev + 1) % 6) as FoldStage));
+  }, [isMuted]);
+  const handleSailCommand = useCallback(() => {
+    playWaveSplash(isMuted, 1);
+    handleAdvanceSail();
+  }, [handleAdvanceSail, isMuted]);
+  const handleAnchorCommand = useCallback(() => {
+    playWaveSplash(isMuted, 1);
+    handleAnchorToEnd();
+  }, [handleAnchorToEnd, isMuted]);
+  const handleResetCommand = useCallback(() => {
+    playWaveSplash(isMuted, 0.5);
+    handleResetVoyage();
+  }, [handleResetVoyage, isMuted]);
 
   const renderThemeIcon = (id: ThemeId) => {
     if (id === 'daylight') return <Sun className="h-3 w-3" aria-hidden="true" />;
@@ -178,8 +207,8 @@ export default function App() {
             <ProfileBubble
               lang={lang}
               bubbleKey={bubbleKey}
-              onReplayBubble={() => setBubbleKey((k) => k + 1)}
-              onOpenContact={() => setContactOpen(true)}
+              onReplayBubble={handleReplayBubble}
+              onOpenContact={handleOpenContact}
             />
           </div>
 
@@ -202,7 +231,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:shrink-0">
                 {/* 3-Theme Selector */}
                 <div
                   role="group"
@@ -280,28 +309,15 @@ export default function App() {
 
               <ReadmeSections
                 lang={lang}
-                onSelectProject={(project) => setSelectedProject(project)}
+                onSelectProject={handleSelectProject}
               />
 
               <InteractiveTerminal
                 lang={lang}
-                onFoldCommand={() => {
-                  setShipMode('fold');
-                  playPaperRustle(isMuted);
-                  setFoldStage((prev) => (((prev + 1) % 6) as FoldStage));
-                }}
-                onSailCommand={() => {
-                  playWaveSplash(isMuted, 1);
-                  handleAdvanceSail();
-                }}
-                onAnchorCommand={() => {
-                  playWaveSplash(isMuted, 1);
-                  handleAnchorToEnd();
-                }}
-                onResetCommand={() => {
-                  playWaveSplash(isMuted, 0.5);
-                  handleResetVoyage();
-                }}
+                onFoldCommand={handleFoldCommand}
+                onSailCommand={handleSailCommand}
+                onAnchorCommand={handleAnchorCommand}
+                onResetCommand={handleResetCommand}
               />
             </div>
           </div>
@@ -315,22 +331,28 @@ export default function App() {
         foldStage={foldStage}
         sailProgress={sailProgress}
         isMuted={isMuted}
-        onAdvanceSail={() => handleAdvanceSail()}
+        onAdvanceSail={handleAdvanceSail}
         onSetSailProgress={setSailProgress}
         onAnchorToEnd={handleAnchorToEnd}
       />
 
       {/* Modals */}
-      <ProjectModal
-        project={selectedProject}
-        lang={lang}
-        onClose={() => setSelectedProject(null)}
-      />
-      <ContactModal
-        isOpen={contactOpen}
-        lang={lang}
-        onClose={() => setContactOpen(false)}
-      />
+      <Suspense fallback={null}>
+        {selectedProject && (
+          <ProjectModal
+            project={selectedProject}
+            lang={lang}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+        {contactOpen && (
+          <ContactModal
+            isOpen={contactOpen}
+            lang={lang}
+            onClose={() => setContactOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

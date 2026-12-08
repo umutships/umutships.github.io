@@ -318,9 +318,9 @@ export function OceanBanner({
 
         <div className="relative z-10 flex flex-col justify-between h-full px-6 pt-7 pb-4 sm:px-10">
           <div className="max-w-xl">
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-[0.06em] text-white text-balance">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[0.06em] text-white text-balance">
               UMUTSHIPS
-            </h1>
+            </h2>
             <p className="mt-2 text-sm text-[#c4d4e3] max-w-md">
               {t.subtitle}
             </p>

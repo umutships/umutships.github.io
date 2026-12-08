@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Check, Copy, ExternalLink, Github, GraduationCap, Link2, Mail, RefreshCw, Users } from 'lucide-react';
 import { COPY, PROFILE, type Lang } from '../data/portfolio';
 
@@ -9,7 +9,7 @@ interface ProfileBubbleProps {
   onOpenContact: () => void;
 }
 
-export function ProfileBubble({
+export const ProfileBubble = memo(function ProfileBubble({
   lang,
   bubbleKey,
   onReplayBubble,
@@ -96,9 +96,9 @@ export function ProfileBubble({
 
           {/* Identity */}
           <div className="mt-4 w-full">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--bubble-text-heading)]">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--bubble-text-heading)]">
               {PROFILE.name}
-            </h2>
+            </h1>
             <p className="mt-0.5 font-mono text-sm text-[var(--bubble-text-muted)]">
               {PROFILE.handle} <span aria-hidden="true">·</span> {PROFILE.pronouns}
             </p>
@@ -217,4 +217,4 @@ export function ProfileBubble({
       </div>
     </aside>
   );
-}
+});

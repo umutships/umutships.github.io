@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import { Terminal as TerminalIcon } from 'lucide-react';
 import { COPY, PROFILE, PROJECTS, type Lang } from '../data/portfolio';
 
@@ -18,7 +18,7 @@ interface InteractiveTerminalProps {
 
 const QUICK_COMMANDS = ['help', 'whoami', 'sail', 'fold', 'anchor', 'projects', 'clear'] as const;
 
-export function InteractiveTerminal({
+export const InteractiveTerminal = memo(function InteractiveTerminal({
   lang,
   onFoldCommand,
   onSailCommand,
@@ -157,9 +157,9 @@ export function InteractiveTerminal({
       <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[var(--border-color)]">
         <div className="flex items-center gap-2">
           <TerminalIcon className="h-4 w-4 text-[var(--accent-color)]" aria-hidden="true" />
-          <h3 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
+          <h2 className="text-xl font-semibold tracking-tight text-[var(--text-heading)]">
             {t.terminalTitle}
-          </h3>
+          </h2>
         </div>
         <span className="font-mono text-xs text-[var(--text-muted)]">{t.terminalSubtitle}</span>
       </div>
@@ -224,4 +224,4 @@ export function InteractiveTerminal({
       </div>
     </section>
   );
-}
+});
