@@ -33,9 +33,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify production output
+        run: npm run verify:build
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          # Publish only Vite's production output; never the repository root.
           path: ./dist
 
   deploy:
