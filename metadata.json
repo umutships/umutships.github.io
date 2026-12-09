@@ -1,6 +1,5 @@
 {
   "name": "umutships — Umut Yavuz",
   "description": "GitHub README esintili, katlanan ve okyanusta süzülen interaktif kağıttan gemi portfolyosu.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": []
 }

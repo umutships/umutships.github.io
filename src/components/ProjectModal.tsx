@@ -125,6 +125,8 @@ export function ContactModal({ isOpen, lang, onClose }: ContactModalProps) {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [copiedAddr, setCopiedAddr] = useState(false);
 
   useEffect(() => {
@@ -138,16 +140,33 @@ export function ContactModal({ isOpen, lang, onClose }: ContactModalProps) {
 
   if (!isOpen) return null;
 
-  const subjectText = `umutships Portfolio — ${name.trim() || 'İletişim'}`;
-  const bodyText = `${message.trim()}\n\n— ${name.trim()} (${email.trim()})`;
-  const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-  const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    window.location.href = mailtoUrl;
-    setSent(true);
+    if (!name.trim() || !email.trim() || !message.trim() || sending) return;
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+    if (!endpoint) {
+      setSubmitError(lang === 'tr'
+        ? 'İletişim formu henüz yapılandırılmamış. Lütfen e-posta adresinden ulaşın.'
+        : 'The contact form is not configured yet. Please email me directly.');
+      return;
+    }
+    setSending(true);
+    setSubmitError('');
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
+      });
+      if (!response.ok) throw new Error('Contact service rejected the message');
+      setSent(true);
+    } catch {
+      setSubmitError(lang === 'tr'
+        ? 'Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya e-posta adresinden ulaşın.'
+        : 'Your message could not be sent. Please try again later or email me directly.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleCopyAddress = async () => {
@@ -162,6 +181,7 @@ export function ContactModal({ isOpen, lang, onClose }: ContactModalProps) {
 
   const handleClose = () => {
     setSent(false);
+    setSubmitError('');
     setCopiedAddr(false);
     setName('');
     setEmail('');
@@ -205,22 +225,9 @@ export function ContactModal({ isOpen, lang, onClose }: ContactModalProps) {
             </div>
             <div className="space-y-1.5">
               <h4 className="text-base font-semibold text-[var(--text-heading)]">{t.sentTitle}</h4>
-              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                {lang === 'tr'
-                  ? 'Varsayılan e-posta uygulamanız açılmadıysa aşağıdaki düğmeyle doğrudan tarayıcıdan Gmail üzerinden gönderebilirsiniz.'
-                  : 'If your default mail app did not open, send directly through Gmail in your browser below.'}
-              </p>
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">{t.sentDesc}</p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-              <a
-                href={gmailWebUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-color)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>{lang === 'tr' ? "Gmail'de Aç" : 'Open in Gmail'}</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
               <button
                 type="button"
                 onClick={handleCopyAddress}
@@ -267,6 +274,7 @@ export function ContactModal({ isOpen, lang, onClose }: ContactModalProps) {
               placeholder={t.messagePlaceholder}
               className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-heading)] placeholder-[var(--text-faint)] focus:border-[var(--accent-color)] focus:outline-none resize-none"
             />
+            {submitError && <p role="alert" className="text-xs text-red-400">{submitError}</p>}
             <div className="flex items-center justify-between gap-3 pt-2">
               <span className="font-mono text-[11px] text-[var(--text-muted)] truncate">
                 {PROFILE.email}
@@ -281,9 +289,10 @@ export function ContactModal({ isOpen, lang, onClose }: ContactModalProps) {
                 </button>
                 <button
                   type="submit"
+                  disabled={sending}
                   className="rounded-lg bg-[var(--accent-color)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {t.sendButton}
+                  {sending ? (lang === 'tr' ? 'Gönderiliyor…' : 'Sending…') : t.sendButton}
                 </button>
               </div>
             </div>
