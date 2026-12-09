@@ -24,18 +24,15 @@ const ContactModal = lazy(() =>
 );
 
 const THEME_STORAGE_KEY = 'umutships_theme';
-const LANG_STORAGE_KEY = 'umutships_lang';
+// The URL decides the language: "/" is always Turkish, "/en/" is English.
+// No auto-detection from the browser language or localStorage, so every URL
+// has one stable language (matches the canonical/hreflang setup).
+function getLangFromPath(pathname: string): Lang {
+  return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'tr';
+}
 
 function getInitialLang(): Lang {
-  if (window.location.pathname === '/en' || window.location.pathname.startsWith('/en/')) return 'en';
-  if (window.location.pathname === '/') {
-    try {
-      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved === 'tr' || saved === 'en') return saved;
-    } catch { /* ignore storage errors */ }
-    return navigator.language.toLowerCase().startsWith('en') ? 'en' : 'tr';
-  }
-  return 'tr';
+  return getLangFromPath(window.location.pathname);
 }
 
 export default function App() {
@@ -80,7 +77,6 @@ export default function App() {
     if (description) description.content = lang === 'tr'
       ? 'Umut Yavuz’un projeleri, açık kaynak çalışmaları, Linux ve oyun geliştirme ilgi alanları.'
       : 'Explore Umut Yavuz’s software projects, open source work, and interests in Linux and game development.';
-    try { window.localStorage.setItem(LANG_STORAGE_KEY, lang); } catch { /* ignore storage errors */ }
   }, [lang]);
 
   const changeLang = (next: Lang) => {
@@ -90,7 +86,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    const syncFromPath = () => setLang(window.location.pathname === '/en' || window.location.pathname.startsWith('/en/') ? 'en' : 'tr');
+    const syncFromPath = () => setLang(getLangFromPath(window.location.pathname));
     window.addEventListener('popstate', syncFromPath);
     return () => window.removeEventListener('popstate', syncFromPath);
   }, []);
