@@ -243,8 +243,8 @@ export const PROJECTS: ProjectItem[] = [
     id: 'tost-flip',
     name: 'Tost Flip',
     category: 'game',
-    repoSlug: 'umutships/Tost-Flip',
-    repoUrl: 'https://github.com/umutships/Tost-Flip',
+    repoSlug: 'umutships/Tost-Flip-Version-2',
+    repoUrl: 'https://github.com/umutships/Tost-Flip-Version-2',
     year: '2025',
     stack: ['Godot', 'GDScript', '2D Physics'],
     description: {

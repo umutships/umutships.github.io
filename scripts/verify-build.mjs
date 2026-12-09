@@ -28,6 +28,15 @@ for (const requiredFile of ['favicon.svg', 'og-image.png', 'robots.txt', 'sitema
 }
 const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
 if (!sitemap.includes('<loc>https://umutships.github.io/</loc>')) fail('sitemap canonical URL is missing');
+if (!sitemap.includes('<loc>https://umutships.github.io/en/</loc>')) fail('sitemap English URL is missing');
+
+const enHtmlPath = path.join(distDir, 'en', 'index.html');
+if (!fs.existsSync(enHtmlPath)) fail('dist/en/index.html is missing');
+const enHtml = fs.readFileSync(enHtmlPath, 'utf8');
+if (!enHtml.includes('<html lang="en"')) fail('English page does not declare lang="en"');
+if (!enHtml.includes('<link rel="canonical" href="https://umutships.github.io/en/"')) fail('English canonical URL is missing');
+if (!enHtml.includes('property="og:url" content="https://umutships.github.io/en/"')) fail('English og:url is missing');
+if (enHtml.includes('content="tr_TR"')) fail('English page still declares the tr_TR locale');
 
 const jsRefs = [...html.matchAll(/(?:src|href)="([^"]+\.js(?:\?[^\"]*)?)"/g)].map((m) => m[1]);
 const cssRefs = [...html.matchAll(/href="([^"]+\.css(?:\?[^\"]*)?)"/g)].map((m) => m[1]);
