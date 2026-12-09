@@ -15,7 +15,7 @@ An interactive personal portfolio inspired by GitHub's README view. A paper ship
 
 ## Built with
 
-React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide React, and browser APIs including Web Audio. The site is a static single-page application and needs no AI API key. The contact form sends messages through Formspree when configured.
+React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide React, and browser APIs including Web Audio. The site is a static single-page application; no API key or backend service is required to build or deploy it. The contact form opens the visitor's mail app (with a Gmail fallback).
 
 ## Run locally
 
@@ -49,8 +49,6 @@ GitHub Actions deploys the `main` branch to GitHub Pages using `.github/workflow
 5. `actions/deploy-pages` publishes that artifact to GitHub Pages.
 
 The Vite base path is `/`, matching this user site at `umutships.github.io`. The workflow requires the Pages write permission and Actions OIDC permission configured in the workflow. In the repository's Pages settings, select **GitHub Actions** as the build and deployment source.
-
-To enable the contact form, create a form with Formspree and define `VITE_FORMSPREE_ENDPOINT` in the build environment (for GitHub Pages, add it as a repository Actions variable). Use the endpoint shown by Formspree, such as `https://formspree.io/f/your-form-id`. Without this setting, the form reports that it is unavailable and provides the email address instead; it never claims an unsent message succeeded.
 
 ## License
 
