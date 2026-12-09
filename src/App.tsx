@@ -85,7 +85,7 @@ export default function App() {
 
   const changeLang = (next: Lang) => {
     setLang(next);
-    const nextPath = next === 'en' ? '/en' : '/';
+    const nextPath = next === 'en' ? '/en/' : '/';
     if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
   };
 
