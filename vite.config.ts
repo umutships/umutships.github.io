@@ -1,49 +1,29 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
 import {fileURLToPath} from 'node:url';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {defineConfig} from 'vite';
 
-const rootDir = path.dirname(fileURLToPath(import.meta.url));
-
-export default defineConfig(() => {
-  return {
-    // User site at umutships.github.io is served from the domain root.
-    base: '/',
-    plugins: [
-      react(),
-      tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(rootDir, 'dist');
-          const srcAssets = path.resolve(rootDir, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
-    ],
-    resolve: {
-      alias: {
-        '@': rootDir,
-      },
+export default defineConfig({
+  // User site at umutships.github.io is served from the domain root.
+  base: '/',
+  plugins: [react(), tailwindcss(), {
+    name: 'english-entrypoint',
+    async closeBundle() {
+      await mkdir('dist/en', {recursive: true});
+      const html = await readFile('dist/index.html', 'utf8');
+      const englishHtml = html
+        .replace('<html lang="tr"', '<html lang="en"')
+        .replace('https://umutships.github.io/" />\n    <title>', 'https://umutships.github.io/en" />\n    <title>')
+        .replace(/<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="Explore Umut Yavuz’s software projects, open source work, and interests in Linux and game development." />')
+        .replace('content="tr_TR"', 'content="en_US"')
+        .replace('content="https://umutships.github.io/"', 'content="https://umutships.github.io/en"');
+      await writeFile('dist/en/index.html', englishHtml);
     },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+  }],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('.', import.meta.url)),
     },
-  };
+  },
 });

@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const theme = localStorage.getItem('umutships_theme');
+        if (theme === 'daylight') document.documentElement.classList.remove('dark');
+        else document.documentElement.classList.add('dark');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <meta name="theme-color" content="#071b2b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://umutships.github.io/" />
@@ -40,9 +48,22 @@
         ]
       }
     </script>
+    <link rel="alternate" hreflang="tr" href="https://umutships.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://umutships.github.io/en" />
+    <link rel="alternate" hreflang="x-default" href="https://umutships.github.io/" />
   </head>
   <body class="bg-[var(--bg-canvas)] text-[var(--text-body)] antialiased selection:bg-[var(--accent-soft)]">
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <main>
+          <h1>Umut Yavuz (umutships) — Yazılım Geliştirici</h1>
+          <p>Projelerimi, açık kaynak çalışmalarımı, Linux ve oyun geliştirme ilgi alanlarımı keşfedin.</p>
+          <h2>Umut Yavuz — Software Developer</h2>
+          <p>Explore my software projects, open source work, and interests in Linux and game development.</p>
+          <p><a href="/">Türkçe</a> · <a href="/en">English</a> · <a href="https://github.com/umutships">GitHub</a></p>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
