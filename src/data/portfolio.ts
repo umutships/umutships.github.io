@@ -132,7 +132,7 @@ export const COPY = {
       emailPlaceholder: 'E-posta adresiniz',
       messagePlaceholder: 'Mesajınız...',
       sendButton: 'Şişeyi Denize Bırak',
-      sentTitle: 'Mesajınız yola çıktı',
+      sentTitle: 'Mail uygulamanız açıldı',
       sentDesc: 'Doğrudan 0434umutyavuz@gmail.com adresinden de her zaman ulaşabilirsiniz.',
     },
     footer: {
@@ -227,7 +227,7 @@ export const COPY = {
       emailPlaceholder: 'Your email',
       messagePlaceholder: 'Your message...',
       sendButton: 'Launch Message',
-      sentTitle: 'Message set sail',
+      sentTitle: 'Your mail app opened',
       sentDesc: 'You can also reach me anytime at 0434umutyavuz@gmail.com.',
     },
     footer: {

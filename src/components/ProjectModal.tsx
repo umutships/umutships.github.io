@@ -207,8 +207,8 @@ export function ContactModal({ isOpen, lang, onClose }: ContactModalProps) {
               <h4 className="text-base font-semibold text-[var(--text-heading)]">{t.sentTitle}</h4>
               <p className="text-xs leading-relaxed text-[var(--text-muted)]">
                 {lang === 'tr'
-                  ? 'Varsayılan e-posta uygulamanız açılmadıysa aşağıdaki düğmeyle doğrudan tarayıcıdan Gmail üzerinden gönderebilirsiniz.'
-                  : 'If your default mail app did not open, send directly through Gmail in your browser below.'}
+                  ? 'Göndermeyi tamamlayın. Uygulama açılmadıysa aşağıdaki düğmeyle doğrudan tarayıcıdan Gmail üzerinden gönderebilirsiniz.'
+                  : 'Finish sending the message there. If the app did not open, send directly through Gmail in your browser below.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
