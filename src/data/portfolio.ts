@@ -132,8 +132,8 @@ export const COPY = {
       emailPlaceholder: 'E-posta adresiniz',
       messagePlaceholder: 'Mesajınız...',
       sendButton: 'Şişeyi Denize Bırak',
-      sentTitle: 'Mesajınız gönderildi',
-      sentDesc: 'Mesajınız iletişim servisi tarafından kabul edildi. Doğrudan 0434umutyavuz@gmail.com adresinden de ulaşabilirsiniz.',
+      sentTitle: 'Mesajınız yola çıktı',
+      sentDesc: 'Doğrudan 0434umutyavuz@gmail.com adresinden de her zaman ulaşabilirsiniz.',
     },
     footer: {
       harborNote: 'Sayfa sonu limanı · Kağıttan gemi burada demirler ve dalgalarda hafifçe salınır.',
@@ -228,7 +228,7 @@ export const COPY = {
       messagePlaceholder: 'Your message...',
       sendButton: 'Launch Message',
       sentTitle: 'Message set sail',
-      sentDesc: 'The contact service accepted your message. You can also reach me at 0434umutyavuz@gmail.com.',
+      sentDesc: 'You can also reach me anytime at 0434umutyavuz@gmail.com.',
     },
     footer: {
       harborNote: 'Page-end harbor · The paper ship anchors here with a gentle ocean sway.',
